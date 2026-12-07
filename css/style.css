@@ -1,0 +1,188 @@
+/* ==========================================================================
+   CUSTOM STYLESHEET - UJANG RONI SANJAYA PORTFOLIO
+   ========================================================================== */
+
+/* Smooth Scrolling & Selection */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+html.dark ::-webkit-scrollbar-track {
+    background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+    border: 2px solid #f1f5f9;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-color: #020617;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4f46e5;
+}
+
+/* Glassmorphism Navigation */
+.glass-nav {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+html.dark .glass-nav {
+    background: rgba(15, 23, 42, 0.78);
+}
+
+/* Active Navigation Link */
+.nav-link.active {
+    color: #4f46e5;
+    background-color: rgba(79, 70, 229, 0.08);
+}
+
+html.dark .nav-link.active {
+    color: #818cf8;
+    background-color: rgba(99, 102, 241, 0.14);
+}
+
+/* Project Filter Buttons */
+.filter-btn {
+    background-color: #ffffff;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.filter-btn:hover {
+    border-color: #6366f1;
+    color: #4f46e5;
+}
+
+html.dark .filter-btn {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    border-color: #1e293b;
+}
+
+html.dark .filter-btn:hover {
+    border-color: #6366f1;
+    color: #818cf8;
+}
+
+.filter-btn.active {
+    background: linear-gradient(to right, #4f46e5, #2563eb);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.45);
+}
+
+html.dark .filter-btn.active {
+    color: #ffffff;
+}
+
+/* Project Card Filter Animation */
+.project-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, opacity 0.25s ease;
+}
+
+.project-card.is-hidden {
+    display: none;
+}
+
+.project-card.fade-in {
+    animation: cardFadeIn 0.35s ease forwards;
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Subtle Pulse for Profile Glow */
+@keyframes pulseSlow {
+    0%, 100% {
+        opacity: 0.65;
+    }
+    50% {
+        opacity: 0.9;
+    }
+}
+
+.animate-pulse-slow {
+    animation: pulseSlow 4s ease-in-out infinite;
+}
+
+/* Modal Open Animation */
+#project-modal.is-open {
+    display: flex;
+    animation: modalFadeIn 0.2s ease-out forwards;
+}
+
+#project-modal.is-open #modal-panel {
+    animation: modalSlideUp 0.25s ease-out forwards;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .reveal,
+    .project-card,
+    .animate-pulse-slow {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

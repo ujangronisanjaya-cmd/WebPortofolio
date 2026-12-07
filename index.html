@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio pribadi Ujang Roni Sanjaya - Information Systems Student yang berfokus pada pengembangan aplikasi mobile, web, dan pengelolaan basis data.">
+    <meta name="author" content="Ujang Roni Sanjaya">
+    <title>Ujang Roni Sanjaya | Information Systems Student</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Prevent Theme Flash (Default: Dark Mode) -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white transition-colors duration-300 overflow-x-hidden">
+
+    <!-- =================================================================== -->
+    <!-- 1. NAVBAR (STICKY GLASSMORPHISM)                                    -->
+    <!-- =================================================================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="mt-3 rounded-2xl glass-nav border border-slate-200/70 dark:border-slate-800/80 px-4 sm:px-6 h-16 flex items-center justify-between shadow-lg shadow-slate-900/5 dark:shadow-black/25" aria-label="Navigasi Utama">
+                <!-- Logo Teks Modern -->
+                <a href="#home" class="group flex items-center gap-2 focus:outline-none" aria-label="Beranda Ujang Roni Sanjaya">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-indigo-600/30 group-hover:scale-105 transition-transform">
+                        U
+                    </span>
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Ujang<span class="text-indigo-600 dark:text-indigo-400">.</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <ul class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <li><a href="#home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a></li>
+                    <li><a href="#about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a></li>
+                    <li><a href="#skills" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a></li>
+                    <li><a href="#projects" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a></li>
+                    <li><a href="#contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a></li>
+                </ul>
+
+                <!-- Right Controls: Theme Toggle & Hamburger -->
+                <div class="flex items-center gap-2">
+                    <!-- Dark / Light Mode Toggle -->
+                    <button id="theme-toggle" type="button" aria-label="Ganti tema gelap atau terang" title="Ganti Tema"
+                        class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/70 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
+                    <!-- Hamburger Button (Mobile) -->
+                    <button id="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu"
+                        class="md:hidden w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/70 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:border-indigo-500 flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                        <svg id="menu-open-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="menu-close-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="md:hidden hidden mt-2 rounded-2xl glass-nav border border-slate-200/70 dark:border-slate-800/80 p-3 shadow-xl shadow-slate-900/10 dark:shadow-black/40">
+                <ul class="flex flex-col gap-1">
+                    <li><a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a></li>
+                    <li><a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a></li>
+                    <li><a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a></li>
+                    <li><a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a></li>
+                    <li><a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================================================================== -->
+        <!-- 2. HOME / HERO SECTION                                              -->
+        <!-- =================================================================== -->
+        <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-24 overflow-hidden">
+            <!-- Decorative Background Blobs -->
+            <div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-indigo-600/15 dark:bg-indigo-600/20 blur-3xl"></div>
+            <div aria-hidden="true" class="pointer-events-none absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-blue-600/15 dark:bg-blue-600/20 blur-3xl"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Hero Content -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6 reveal">
+                        <!-- Interactive Greeting Pill -->
+                        <button id="greeting-pill" type="button" title="Klik untuk ganti sapaan"
+                            class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-sm font-semibold hover:scale-105 transition-transform cursor-pointer">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 dark:bg-indigo-400 animate-pulse"></span>
+                            <span id="greeting-text">Halo! Selamat datang di portofolio saya</span>
+                        </button>
+
+                        <div class="space-y-3">
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                                Ujang Roni <span class="bg-gradient-to-r from-indigo-600 to-blue-500 dark:from-indigo-400 dark:to-blue-400 bg-clip-text text-transparent">Sanjaya</span>
+                            </h1>
+                            <p class="text-xl sm:text-2xl font-bold text-slate-700 dark:text-slate-300 flex items-center justify-center lg:justify-start gap-2">
+                                <span class="font-mono text-indigo-600 dark:text-indigo-400">&gt;</span>
+                                <span>Information Systems Student</span>
+                            </p>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            "Saya tertarik untuk mengembangkan minat saya pada aplikasi mobile yang nantinya akan bermanfaat pada pekerjaan yang saya jalani."
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#projects"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold shadow-lg shadow-indigo-600/30 hover:shadow-indigo-600/40 hover:-translate-y-0.5 transition-all">
+                                <span>Lihat Proyek</span>
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                            <a href="https://wa.me/6283871726686" target="_blank" rel="noopener noreferrer"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-500 dark:hover:border-indigo-400 text-slate-800 dark:text-slate-100 font-semibold hover:-translate-y-0.5 transition-all">
+                                <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.078-1.328-5.094-4.453-5.25-4.656-.156-.203-1.25-1.672-1.25-3.188s.797-2.266 1.078-2.578c.281-.312.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.656 2.047 1.141 1.016 2.094 1.328 2.391 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.141.266.109 1.703.797 1.984.938.281.141.469.219.547.344.078.125.078.719-.172 1.422z"/>
+                                </svg>
+                                <span>Hubungi via WhatsApp</span>
+                            </a>
+                        </div>
+
+                        <!-- Quick Social Links -->
+                        <div class="flex items-center justify-center lg:justify-start gap-4 pt-3 text-sm text-slate-500 dark:text-slate-400">
+                            <a href="mailto:ujangronisanjaya@gmail.com" class="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                <span>ujangronisanjaya@gmail.com</span>
+                            </a>
+                            <span aria-hidden="true">•</span>
+                            <a href="https://instagram.com/ujangsanjaya_" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                <span>@ujangsanjaya_</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Profile Photo Frame -->
+                    <div class="lg:col-span-5 flex justify-center reveal">
+                        <div class="relative w-64 h-64 sm:w-80 sm:h-80">
+                            <!-- Rotating Gradient Ring -->
+                            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-indigo-600 via-blue-500 to-cyan-400 opacity-75 blur-sm animate-pulse-slow"></div>
+                            <div class="relative w-full h-full rounded-3xl overflow-hidden border-4 border-white dark:border-slate-900 bg-slate-200 dark:bg-slate-800 shadow-2xl">
+                                <!--
+                                    FOTO PROFIL:
+                                    Menggunakan foto profil lokal dari folder asset (asset/myprofile.jpeg).
+                                -->
+                                <img
+                                    src="asset/myprofile.jpeg"
+                                    alt="Foto Profil Ujang Roni Sanjaya"
+                                    class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                                >
+                            </div>
+
+                            <!-- Floating Status Badge -->
+                            <div class="absolute -bottom-4 -left-4 sm:-left-6 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Fokus Utama</p>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white">Mobile &amp; Web Dev</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 3. ABOUT ME SECTION                                                 -->
+        <!-- =================================================================== -->
+        <section id="about" class="py-20 sm:py-28 bg-white/60 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+                    <span class="text-sm font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Tentang Saya</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Mengenal Lebih Dekat</h2>
+                    <div class="mt-4 w-16 h-1 bg-gradient-to-r from-indigo-600 to-blue-500 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Narrative Bio -->
+                    <div class="lg:col-span-7 space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg reveal">
+                        <p class="font-medium text-slate-900 dark:text-white text-lg sm:text-xl">
+                            Saya <span class="text-indigo-600 dark:text-indigo-400 font-bold">Ujang Roni Sanjaya</span>, mahasiswa Program Studi Sistem Informasi yang antusias menjembatani kebutuhan bisnis dan solusi perangkat lunak modern.
+                        </p>
+                        <p>
+                            Saya tertarik untuk mengembangkan minat saya pada aplikasi mobile yang nantinya akan bermanfaat pada pekerjaan yang saya jalani. Ketertarikan tersebut mendorong saya untuk terus mendalami pengembangan aplikasi lintas platform menggunakan Flutter, merancang antarmuka web yang responsif, serta memahami logika pemrograman berorientasi objek dan struktur data.
+                        </p>
+                        <p>
+                            Sebagai mahasiswa Sistem Informasi, saya juga menaruh perhatian besar pada pengelolaan basis data relasional (MySQL) agar setiap aplikasi yang dibangun tidak hanya menarik secara visual, tetapi juga memiliki alur data yang terstruktur, efisien, dan siap diimplementasikan di lingkungan kerja nyata.
+                        </p>
+                    </div>
+
+                    <!-- Highlight Cards -->
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 reveal">
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 transition-all">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-indigo-600/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Pengembangan Aplikasi Mobile</h3>
+                                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Membangun aplikasi mobile yang praktis, responsif, dan berorientasi pada produktivitas kerja.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 transition-all">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-blue-600/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Pengembangan Web Modern</h3>
+                                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Merancang antarmuka web yang bersih, interaktif, dan optimal di berbagai ukuran layar.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sm:col-span-2 lg:col-span-1 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 transition-all">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-cyan-600/10 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Pengelolaan Basis Data</h3>
+                                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Merancang skema relasional dan kueri MySQL yang terstruktur untuk integritas data aplikasi.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 4. SKILLS SECTION                                                   -->
+        <!-- =================================================================== -->
+        <section id="skills" class="py-20 sm:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+                    <span class="text-sm font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Keahlian Teknis</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Teknologi &amp; Tools</h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400">Kumpulan bahasa pemrograman, framework, dan sistem basis data yang saya gunakan dalam membangun proyek.</p>
+                    <div class="mt-4 w-16 h-1 bg-gradient-to-r from-indigo-600 to-blue-500 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Category 1: Mobile & Desktop Development -->
+                    <div class="skill-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-indigo-600/10 hover:border-indigo-500/50 hover:-translate-y-1 transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center mb-5 shadow-md shadow-indigo-600/25 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Mobile &amp; Desktop Development</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Pengembangan aplikasi lintas platform, aplikasi desktop OOP, serta logika algoritma.</p>
+
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-badge inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                                Flutter
+                            </span>
+                            <span class="skill-badge inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                                Java
+                            </span>
+                            <span class="skill-badge inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                                C++
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Web Development -->
+                    <div class="skill-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-indigo-600/10 hover:border-indigo-500/50 hover:-translate-y-1 transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center mb-5 shadow-md shadow-blue-600/25 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Web Development</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Membangun halaman web modern, responsif, dan interaktif dengan standar web terbaru.</p>
+
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-badge inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                <span class="w-2 h-2 rounded-full bg-orange-600"></span>
+                                HTML
+                            </span>
+                            <span class="skill-badge inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                                CSS
+                            </span>
+                            <span class="skill-badge inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                Tailwind CSS
+                            </span>
+                            <span class="skill-badge inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+                                JavaScript
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Database -->
+                    <div class="skill-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-indigo-600/10 hover:border-indigo-500/50 hover:-translate-y-1 transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-700 to-indigo-500 text-white flex items-center justify-center mb-5 shadow-md shadow-indigo-600/25 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Database</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Perancangan relasi tabel, normalisasi data, dan optimasi kueri untuk aplikasi terintegrasi.</p>
+
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-badge inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                                MySQL
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 5. PORTFOLIO / PROJECTS SECTION                                     -->
+        <!-- =================================================================== -->
+        <section id="projects" class="py-20 sm:py-28 bg-white/60 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-10 reveal">
+                    <span class="text-sm font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Portofolio</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Proyek Pilihan</h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400">Kumpulan proyek dummy yang merepresentasikan eksplorasi saya pada pengembangan mobile, web, desktop, dan basis data.</p>
+                    <div class="mt-4 w-16 h-1 bg-gradient-to-r from-indigo-600 to-blue-500 mx-auto rounded-full"></div>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div id="project-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-12 reveal" role="tablist" aria-label="Filter kategori proyek">
+                    <button type="button" data-filter="All" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer">
+                        All
+                    </button>
+                    <button type="button" data-filter="Mobile App" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer">
+                        Mobile App
+                    </button>
+                    <button type="button" data-filter="Web Development" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer">
+                        Web Development
+                    </button>
+                    <button type="button" data-filter="Desktop & DB" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer">
+                        Desktop &amp; DB
+                    </button>
+                </div>
+
+                <!-- Projects Grid (Rendered & Managed cleanly, with semantic cards) -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Project 1: TaskFlow Mobile -->
+                    <article class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-indigo-600/10 hover:border-indigo-500/50 transition-all duration-300 flex flex-col cursor-pointer"
+                        data-category="Mobile App" data-project-id="taskflow-mobile" tabindex="0" role="button" aria-label="Lihat detail proyek TaskFlow Mobile">
+                        <div class="relative h-48 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80"
+                                alt="Thumbnail TaskFlow Mobile" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-indigo-600/90 text-white backdrop-blur-sm">
+                                Mobile App
+                            </span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                TaskFlow Mobile
+                            </h3>
+                            <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5 mb-3">
+                                Aplikasi Manajemen Tugas &amp; Produktivitas
+                            </p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                                Aplikasi mobile lintas platform untuk mencatat jadwal harian, pengingat tenggat waktu, dan pelacakan progres kerja.
+                            </p>
+                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">Flutter</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">MySQL</span>
+                                </div>
+                                <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                    Detail
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Sistem Kasir & Inventori Toko -->
+                    <article class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-indigo-600/10 hover:border-indigo-500/50 transition-all duration-300 flex flex-col cursor-pointer"
+                        data-category="Desktop & DB" data-project-id="pos-desktop" tabindex="0" role="button" aria-label="Lihat detail proyek Sistem Kasir & Inventori Toko">
+                        <div class="relative h-48 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80"
+                                alt="Thumbnail Sistem Kasir & Inventori Toko" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-blue-600/90 text-white backdrop-blur-sm">
+                                Desktop &amp; DB
+                            </span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                Sistem Kasir &amp; Inventori Toko
+                            </h3>
+                            <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5 mb-3">
+                                POS Desktop
+                            </p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                                Aplikasi desktop untuk pencatatan transaksi penjualan, manajemen stok barang otomatis, dan laporan keuangan harian.
+                            </p>
+                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">Java</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">MySQL</span>
+                                </div>
+                                <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                    Detail
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Personal Finance Tracker Web -->
+                    <article class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-indigo-600/10 hover:border-indigo-500/50 transition-all duration-300 flex flex-col cursor-pointer"
+                        data-category="Web Development" data-project-id="finance-tracker" tabindex="0" role="button" aria-label="Lihat detail proyek Personal Finance Tracker Web">
+                        <div class="relative h-48 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+                                alt="Thumbnail Personal Finance Tracker Web" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-cyan-600/90 text-white backdrop-blur-sm">
+                                Web Development
+                            </span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                Personal Finance Tracker Web
+                            </h3>
+                            <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5 mb-3">
+                                Manajemen Keuangan Pribadi
+                            </p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                                Aplikasi berbasis web responsif untuk mencatat pemasukan, pengeluaran bulanan, dan visualisasi grafik anggaran pribadi.
+                            </p>
+                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">HTML</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">Tailwind CSS</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">JavaScript</span>
+                                </div>
+                                <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                    Detail
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Student Attendance Mobile App -->
+                    <article class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-indigo-600/10 hover:border-indigo-500/50 transition-all duration-300 flex flex-col cursor-pointer"
+                        data-category="Mobile App" data-project-id="student-attendance" tabindex="0" role="button" aria-label="Lihat detail proyek Student Attendance Mobile App">
+                        <div class="relative h-48 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+                                alt="Thumbnail Student Attendance Mobile App" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-indigo-600/90 text-white backdrop-blur-sm">
+                                Mobile App
+                            </span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                Student Attendance Mobile App
+                            </h3>
+                            <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5 mb-3">
+                                Prototipe Presensi Kampus
+                            </p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                                Prototipe aplikasi absensi mahasiswa berbasis mobile dengan fitur rekap kehadiran dan riwayat mata kuliah.
+                            </p>
+                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">Flutter</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">JavaScript</span>
+                                </div>
+                                <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                    Detail
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: Algoritma & Struktur Data CLI Simulator -->
+                    <article class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-indigo-600/10 hover:border-indigo-500/50 transition-all duration-300 flex flex-col cursor-pointer"
+                        data-category="Desktop & DB" data-project-id="cli-simulator" tabindex="0" role="button" aria-label="Lihat detail proyek Algoritma & Struktur Data CLI Simulator">
+                        <div class="relative h-48 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
+                                alt="Thumbnail Algoritma & Struktur Data CLI Simulator" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-blue-600/90 text-white backdrop-blur-sm">
+                                Desktop &amp; DB
+                            </span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                Algoritma &amp; Struktur Data CLI Simulator
+                            </h3>
+                            <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5 mb-3">
+                                Simulasi Antrean &amp; Pengurutan Data
+                            </p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                                Program simulasi antrean layanan dan pengurutan data berbasis konsol untuk optimasi pemrosesan data dasar.
+                            </p>
+                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">C++</span>
+                                </div>
+                                <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                    Detail
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 6. CONTACT SECTION                                                  -->
+        <!-- =================================================================== -->
+        <section id="contact" class="py-20 sm:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+                    <span class="text-sm font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Kontak</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Mari Terhubung</h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400">Tertarik berdiskusi tentang pengembangan aplikasi mobile, web, atau kolaborasi proyek? Silakan kirim pesan atau hubungi langsung.</p>
+                    <div class="mt-4 w-16 h-1 bg-gradient-to-r from-indigo-600 to-blue-500 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Direct Contact Info Cards -->
+                    <div class="lg:col-span-5 space-y-4 reveal">
+                        <!-- Email Card -->
+                        <a href="mailto:ujangronisanjaya@gmail.com"
+                            class="group flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/60 hover:shadow-lg hover:shadow-indigo-600/10 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-600/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</p>
+                                <p class="text-base font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                    ujangronisanjaya@gmail.com
+                                </p>
+                            </div>
+                        </a>
+
+                        <!-- WhatsApp Card -->
+                        <a href="https://wa.me/6283871726686" target="_blank" rel="noopener noreferrer"
+                            class="group flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/60 hover:shadow-lg hover:shadow-emerald-600/10 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-600/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.078-1.328-5.094-4.453-5.25-4.656-.156-.203-1.25-1.672-1.25-3.188s.797-2.266 1.078-2.578c.281-.312.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.656 2.047 1.141 1.016 2.094 1.328 2.391 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.141.266.109 1.703.797 1.984.938.281.141.469.219.547.344.078.125.078.719-.172 1.422z"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">WhatsApp</p>
+                                <p class="text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                                    083871726686
+                                </p>
+                            </div>
+                        </a>
+
+                        <!-- Instagram Card -->
+                        <a href="https://instagram.com/ujangsanjaya_" target="_blank" rel="noopener noreferrer"
+                            class="group flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-pink-500/60 hover:shadow-lg hover:shadow-pink-600/10 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-pink-600/10 dark:bg-pink-500/15 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Instagram</p>
+                                <p class="text-base font-bold text-slate-900 dark:text-white group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">
+                                    @ujangsanjaya_
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Interactive Contact Form -->
+                    <div class="lg:col-span-7 reveal">
+                        <form id="contact-form" novalidate
+                            class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+                            <div>
+                                <label for="contact-name" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Nama Lengkap</label>
+                                <input id="contact-name" name="name" type="text" placeholder="Masukkan nama Anda" required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-500 transition-all">
+                                <p id="error-name" class="hidden mt-1.5 text-xs font-medium text-rose-500"></p>
+                            </div>
+
+                            <div>
+                                <label for="contact-email" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Alamat Email</label>
+                                <input id="contact-email" name="email" type="email" placeholder="nama@email.com" required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-500 transition-all">
+                                <p id="error-email" class="hidden mt-1.5 text-xs font-medium text-rose-500"></p>
+                            </div>
+
+                            <div>
+                                <label for="contact-message" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Pesan</label>
+                                <textarea id="contact-message" name="message" rows="4" placeholder="Tulis pesan atau detail kebutuhan Anda..." required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-500 transition-all resize-y"></textarea>
+                                <p id="error-message" class="hidden mt-1.5 text-xs font-medium text-rose-500"></p>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold shadow-lg shadow-indigo-600/25 hover:-translate-y-0.5 transition-all cursor-pointer">
+                                <span>Kirim Pesan</span>
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                </svg>
+                            </button>
+
+                            <!-- Success Notification Banner -->
+                            <div id="form-success" role="status" aria-live="polite"
+                                class="hidden items-start gap-3 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm">
+                                <svg class="w-5 h-5 shrink-0 mt-0.5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <div>
+                                    <p class="font-bold">Pesan berhasil dikirim!</p>
+                                    <p id="form-success-detail" class="mt-0.5 text-xs opacity-90"></p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 7. FOOTER                                                           -->
+    <!-- =================================================================== -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Brand & Copyright -->
+                <div class="text-center md:text-left">
+                    <a href="#home" class="text-lg font-extrabold text-slate-900 dark:text-white">
+                        Ujang<span class="text-indigo-600 dark:text-indigo-400">.</span>
+                    </a>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                        &copy; 2026 Ujang Roni Sanjaya. All rights reserved.
+                    </p>
+                </div>
+
+                <!-- Quick Navigation -->
+                <ul class="flex flex-wrap items-center justify-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    <li><a href="#home" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a></li>
+                    <li><a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a></li>
+                    <li><a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a></li>
+                    <li><a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a></li>
+                    <li><a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a></li>
+                </ul>
+
+                <!-- Social Icons -->
+                <div class="flex items-center gap-3">
+                    <a href="mailto:ujangronisanjaya@gmail.com" aria-label="Email Ujang Roni Sanjaya"
+                        class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/50 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/6283871726686" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Ujang Roni Sanjaya"
+                        class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/50 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.078-1.328-5.094-4.453-5.25-4.656-.156-.203-1.25-1.672-1.25-3.188s.797-2.266 1.078-2.578c.281-.312.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.656 2.047 1.141 1.016 2.094 1.328 2.391 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.141.266.109 1.703.797 1.984.938.281.141.469.219.547.344.078.125.078.719-.172 1.422z"/>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/ujangsanjaya_" target="_blank" rel="noopener noreferrer" aria-label="Instagram Ujang Roni Sanjaya"
+                        class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-pink-600 dark:hover:text-pink-400 hover:border-pink-500/50 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- PROJECT DETAIL MODAL                                                -->
+    <!-- =================================================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Backdrop -->
+        <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Dialog -->
+        <div id="modal-panel" class="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden transform transition-all max-h-[90vh] flex flex-col">
+            <!-- Modal Image Header -->
+            <div class="relative h-52 sm:h-64 bg-slate-200 dark:bg-slate-800 shrink-0">
+                <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                <span id="modal-category" class="absolute top-4 left-4 px-3.5 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md"></span>
+                <button id="modal-close" type="button" aria-label="Tutup modal detail proyek"
+                    class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur-sm transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+                <div>
+                    <h3 id="modal-title" class="text-2xl font-extrabold text-slate-900 dark:text-white"></h3>
+                    <p id="modal-subtitle" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mt-1"></p>
+                </div>
+
+                <p id="modal-description" class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base"></p>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Fitur Utama</h4>
+                    <ul id="modal-features" class="space-y-2 text-sm text-slate-600 dark:text-slate-300"></ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Tech Stack</h4>
+                    <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 sm:px-8 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex items-center justify-end gap-3 shrink-0">
+                <button id="modal-close-btn" type="button"
+                    class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                    Tutup
+                </button>
+                <a href="#contact" id="modal-discuss-btn"
+                    class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-sm font-semibold shadow-md shadow-indigo-600/25 transition-all">
+                    Diskusikan Proyek Ini
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
